@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>Admin Login</h2>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Username"
+    >
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+    >
+
+    <button onclick="login()">
+
+        Login
+
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<div id="adminPanel"></div>
+
+<script>
+
+function login() {
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    if (username === "1234" &&
+        password === "1048") {
+
+        displayApplications();
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "❌ Wrong username or password!";
+
+    }
+
+}
+
+function displayApplications() {
+
+    const applications =
+    JSON.parse(localStorage.getItem("applications")) || [];
+
+    const panel =
+    document.getElementById("adminPanel");
+
+    if (applications.length === 0) {
+
+        panel.innerHTML = `
+
+            <h2 style="text-align:center;color:white;">
+
+                No Applications Found
+
+            </h2>
+
+        `;
+
+        return;
+
+    }
+
+    let output = `
+
+        <h2 style="text-align:center;color:white;">
+
+            Registered Applicants
+
+        </h2>
+
+        <table
+        border="1"
+        style="
+            width:90%;
+            margin:auto;
+            color:white;
+            border-collapse:collapse;
+        ">
+
+        <tr>
+
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Nationality</th>
+            <th>Time</th>
+
+        </tr>
+
+    `;
+
+    applications.forEach(user => {
+
+        output += `
+
+            <tr>
+
+                <td>${user.firstName}</td>
+                <td>${user.lastName}</td>
+                <td>${user.email}</td>
+                <td>${user.phone}</td>
+                <td>${user.nationality}</td>
+                <td>${user.submittedAt}</td>
+
+            </tr>
+
+        `;
+
+    });
+
+    output += `</table>`;
+
+    panel.innerHTML = output;
+
+}
+
+</script>
+
+</body>
+
+</html>

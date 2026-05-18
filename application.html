@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style2.css">
+
+</head>
+
+<body>
+
+<header>Cyber Security Application Form</header>
+
+<div class="container">
+
+<h2>Apply For Your Scholarship</h2>
+
+<form id="applicationForm">
+
+<!-- PERSONAL -->
+<div class="form-section">
+<h3>Personal Information</h3>
+
+<label>First Name</label>
+<input id="firstName" type="text" required>
+
+<label>Last Name</label>
+<input id="lastName" type="text" required>
+
+<label>Date of Birth</label>
+<input id="dob" type="date" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Nationality</label>
+<input id="nationality" type="text" required>
+</div>
+
+<!-- CONTACT -->
+<div class="form-section">
+<h3>Contact Information</h3>
+
+<label>Email Address</label>
+<input id="email" type="email" required>
+
+<label>Phone Number</label>
+<input id="phone" type="tel" required>
+
+<label>Address</label>
+<textarea id="address" rows="4"></textarea>
+</div>
+
+<!-- EDUCATION -->
+<div class="form-section">
+<h3>Education</h3>
+
+<label>Highest Qualification</label>
+<input id="qualification" type="text" required>
+
+<label>Institution Name</label>
+<input id="school" type="text" required>
+
+<label>Year Completed</label>
+<input id="year" type="number" min="2000" max="2025" required>
+
+<label>Upload Certificate</label>
+<input type="file">
+</div>
+
+<!-- MOTIVATION -->
+<div class="form-section">
+<h3>Motivation</h3>
+
+<label>Why do you want this opportunity?</label>
+<textarea id="motivation" rows="5"></textarea>
+</div>
+
+<div class="terms">
+<input type="checkbox" required>
+<label>I agree to the Terms & Conditions</label>
+</div>
+
+<button type="submit">Submit Application</button>
+
+</form>
+
+</div>
+
+<!-- LINK JS HERE -->
+<script src="app.js"></script>
+
+</body>
+</html>

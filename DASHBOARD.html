@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<script>
+if (localStorage.getItem("isAdmin") !== "true") {
+    window.location.href = "admin-login.html";
+}
+</script>
+
+<div class="welcome">
+    <h1>Welcome Admin (france)</h1>
+</div>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<h2 style="text-align:center;">Applications</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Nationality</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+
+    <tbody id="dataTable"></tbody>
+</table>
+
+<script>
+const applications = JSON.parse(localStorage.getItem("applications")) || [];
+
+const table = document.getElementById("dataTable");
+
+applications.forEach(app => {
+    table.innerHTML += `
+        <tr>
+            <td>${app.firstName}</td>
+            <td>${app.lastName}</td>
+            <td>${app.email}</td>
+            <td>${app.phone}</td>
+            <td>${app.nationality}</td>
+            <td>${app.submittedAt}</td>
+        </tr>
+    `;
+});
+
+function logout() {
+    localStorage.removeItem("isAdmin");
+    window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>
